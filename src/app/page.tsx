@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Advocate } from "@/db/schema";
+import { SearchBar } from "@/components/SearchBar";
 
 export default function Home() {
   const [advocates, setAdvocates] = useState<Advocate[]>([]);
@@ -41,12 +42,12 @@ export default function Home() {
     setFilteredAdvocates(filtered);
   }, [searchTerm, advocates]);
 
-  const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const onSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value.toString());
   };
 
-  const onClick = () => {
-    setFilteredAdvocates(advocates);
+  const clearSearch = () => {
+    setSearchTerm("");
   };
 
   return (
@@ -54,18 +55,11 @@ export default function Home() {
       <h1>Solace Advocates</h1>
       <br />
       <br />
-      <div>
-        <p>Search</p>
-        <p>
-          Searching for: <span id="search-term"></span>
-        </p>
-        <input
-          style={{ border: "1px solid black" }}
-          onChange={onChange}
-          value={searchTerm}
-        />
-        <button onClick={onClick}>Clear Search</button>
-      </div>
+      <SearchBar
+        value={searchTerm}
+        onChange={onSearchChange}
+        onClear={clearSearch}
+      />
       <br />
       <br />
       <table>
