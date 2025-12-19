@@ -63,7 +63,7 @@ export default function Home() {
       />
       <br />
       <br />
-      <AdvocatesTable advocates={filteredAdvocates} />
+      <AdvocatesTable advocates={filteredAdvocates} pageSize={10} resetKey={searchTerm}/>
     </main>
   );
 }
