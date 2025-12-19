@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 
 // Configuration options for the pagination hook.
 // The hook itself is generic and works with any item type.
-
 type UsePaginationOptions<T> = {
   // The full list of items to paginate
   items: T[];
@@ -28,7 +27,6 @@ type UsePaginationOptions<T> = {
 // - Slice items for the current page
 // - Expose safe navigation helpers (next, prev, first, last)
 // This hook intentionally contains no UI logic.
-
 export function usePagination<T>({
   items,
   pageSize = 10,
@@ -46,7 +44,6 @@ export function usePagination<T>({
 
   // If the total number of pages shrinks (for example, after filtering),
   // ensure the current page never points past the end.
-
   useEffect(() => {
     setPage((p) => Math.min(p, totalPages));
   }, [totalPages]);
