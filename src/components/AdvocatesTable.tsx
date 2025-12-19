@@ -53,7 +53,7 @@ export function AdvocatesTable({
 
       <div className="overflow-x-auto">
         <table className="w-full border-collapse border border-slate-200 text-sm">
-          <thead className="bg-slate-100 text-left">
+          <thead className="hidden bg-slate-100 text-left md:table-header-group">
             <tr>
               <th className="px-3 py-2 font-medium">First Name</th>
               <th className="px-3 py-2 font-medium">Last Name</th>
