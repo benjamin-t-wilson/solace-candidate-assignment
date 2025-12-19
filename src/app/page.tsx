@@ -53,17 +53,24 @@ export default function Home() {
 
   return (
     <main style={{ margin: "24px" }}>
-      <h1>Solace Advocates</h1>
-      <br />
-      <br />
+      <header className="mb-6 space-y-1">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          Solace Advocates
+        </h1>
+        <p className="text-sm text-slate-600">
+          Browse and search licensed mental health advocates
+        </p>
+      </header>
       <SearchBar
         value={searchTerm}
         onChange={onSearchChange}
         onClear={clearSearch}
       />
-      <br />
-      <br />
-      <AdvocatesTable advocates={filteredAdvocates} pageSize={10} resetKey={searchTerm}/>
+      <AdvocatesTable
+        advocates={filteredAdvocates}
+        pageSize={10}
+        resetKey={searchTerm}
+      />
     </main>
   );
 }
